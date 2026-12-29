@@ -1,0 +1,15 @@
+{
+  "mesh": { "nx": 36, "ny": 12, "size": [3, 1, 0.08] },
+  "nu": 0.02,
+  "dt": 0.02,
+  "maxCourant": 0.6,
+  "initial": { "velocity": [1, 0, 0], "temperature": 290 },
+  "boundaries": {
+    "left": { "velocity": [1, 0, 0], "temperature": 290 },
+    "right": { "pressure": 0, "temperature": { "inletValue": 290 } },
+    "bottom": { "temperature": 335 },
+    "top": { "temperature": 335 }
+  },
+  "heat": { "diffusivity": 0.025, "turbulentPrandtl": 0.85 },
+  "turbulence": { "model": "wale" }
+}

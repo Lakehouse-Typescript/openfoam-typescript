@@ -1,0 +1,9 @@
+openfoam-typescript
+
+An independent implementation of finite-volume methods in TypeScript.
+OpenFOAM is a registered trademark of OpenCFD Limited. The project is
+independent of OpenCFD Limited and the OpenFOAM Foundation.
+
+Numerical references, file-format documentation and benchmark sources
+appear in GUIDE.md. The local verification scripts can run separately
+installed OpenFOAM programs. These programs retain their own licenses.

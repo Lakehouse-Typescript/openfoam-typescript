@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flow Lab · OpenFOAM TypeScript</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#074d52" />
+          <g fill="none" stroke="#88e9d2" stroke-width="2.4" stroke-linecap="round">
+            <path d="M8 15C18 15 18 8 32 10M8 21C20 21 20 14 32 16M8 27C21 28 23 20 32 22" />
+            <path d="M18 31C24 30 27 27 32 28" stroke="#fff" />
+          </g>
+        </svg>
+        Flow Lab <span>OpenFOAM TypeScript</span>
+      </div>
+      <button id="export" disabled>
+        <svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg> Export VTU
+      </button>
+    </header>
+    <main>
+      <aside>
+        <h2>Case setup</h2>
+        <form id="settings">
+          <label class="wide"
+            >Simulation<select id="case">
+              <option value="wake">Heated wake</option>
+              <option value="convection">Natural convection</option>
+              <option value="cavity">Lid-driven cavity</option>
+              <option value="vortices">Taylor-Green vortices</option>
+              <option value="channel">Periodic channel</option>
+              <option value="duct">Heated duct · 3D</option>
+            </select></label
+          >
+          <label class="wide"
+            >Turbulence<select id="model">
+              <option value="laminar">Laminar</option>
+              <option value="smagorinsky">Smagorinsky LES</option>
+              <option value="wale">WALE LES</option>
+              <option value="kEpsilon">k-ε RANS</option>
+            </select></label
+          >
+          <label>Cells along y<select id="resolution"></select></label>
+          <label>Max step · s<input id="dt" type="number" min="1e-9" step="any" required /></label>
+          <label class="wide"
+            >Kinematic viscosity · m²/s<input id="nu" type="number" min="0" step="any" required
+          /></label>
+          <button id="apply" class="wide" disabled>Apply &amp; restart</button>
+        </form>
+        <div class="display">
+          <h2>Display</h2>
+          <label class="toggle">Streamlines<input type="checkbox" id="lines" checked /></label>
+          <label class="toggle">Cell edges<input type="checkbox" id="mesh" /></label>
+          <label id="planeRow" hidden
+            >Depth slice<input id="plane" type="range" min="0" step="1" value="0"
+          /></label>
+        </div>
+        <div class="about">
+          <span>Incompressible flow</span><br />Finite volume · PISO<br />Local browser solver
+        </div>
+      </aside>
+      <section class="work">
+        <div class="heading">
+          <div>
+            <div id="status" role="status">Preparing mesh</div>
+            <h1 id="title">Heated wake</h1>
+          </div>
+          <div class="transport">
+            <button
+              class="icon"
+              id="reset"
+              title="Reset to initial fields"
+              aria-label="Reset to initial fields"
+              disabled
+            >
+              <svg viewBox="0 0 20 20"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6" /></svg>
+            </button>
+            <button class="icon" id="step" title="Advance one step" aria-label="Advance one step" disabled>
+              <svg viewBox="0 0 20 20"><path d="M5 4l8 6-8 6zM16 4v12" /></svg>
+            </button>
+            <button id="run" class="primary" disabled>
+              <svg viewBox="0 0 20 20"><path id="runIcon" d="M5 3l11 7-11 7z" /></svg><span>Run</span>
+            </button>
+          </div>
+        </div>
+        <p id="description"></p>
+        <div id="error" role="alert" hidden></div>
+        <article class="view">
+          <div class="fields" aria-label="Displayed field" role="group">
+            <button data-field="speed" aria-pressed="true">Speed</button>
+            <button data-field="T">Temperature</button>
+            <button data-field="p">Pressure</button>
+            <button data-field="curl">Vorticity</button>
+            <button data-field="nut">Eddy viscosity</button>
+          </div>
+          <div class="domain">
+            <div id="canvasWrap">
+              <canvas
+                id="plot"
+                width="1120"
+                height="373"
+                aria-label="Simulated field. Move over the plot to inspect cells."
+              ></canvas>
+              <div id="probe" hidden></div>
+            </div>
+          </div>
+          <div class="legend">
+            <span id="units"></span>
+            <div>
+              <div id="ramp"></div>
+              <div id="ticks"></div>
+            </div>
+          </div>
+        </article>
+        <div class="bottom">
+          <article class="history">
+            <div class="between">
+              <h2>Kinetic energy</h2>
+              <span class="unit">m⁵/s²</span>
+            </div>
+            <div class="between">
+              <strong id="energy">...</strong><span id="timeRange" class="unit"></span>
+            </div>
+            <canvas
+              id="chart"
+              width="720"
+              height="124"
+              aria-label="Time history of volume-integrated specific kinetic energy"
+            ></canvas>
+          </article>
+          <article class="metrics">
+            <h2>Solver diagnostics</h2>
+            <dl>
+              <dt>Fluid cells</dt>
+              <dd id="cells"></dd>
+              <dt>Courant number</dt>
+              <dd id="co"></dd>
+              <dt>Max |∇ · U|</dt>
+              <dd id="div"></dd>
+              <dt>Net flow</dt>
+              <dd id="net"></dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script type="application/json" id="seed">
+      __DATA__
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

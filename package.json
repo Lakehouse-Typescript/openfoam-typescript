@@ -1,0 +1,68 @@
+{
+  "name": "openfoam-typescript",
+  "version": "0.1.0",
+  "description": "Finite-volume incompressible flow, turbulence and heat transport on polyhedral meshes in TypeScript.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "openfoam",
+    "cfd",
+    "finite-volume",
+    "navier-stokes",
+    "turbulence",
+    "heat-transfer",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "foam-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "GUIDE.md",
+    "FEATURES.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "typecheck": "npm run build && tsc -p tsconfig.examples.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build && node examples/demo.mjs",
+    "viewer": "npm run build && node scripts/viewer.mjs",
+    "test:viewer": "npm run viewer && node scripts/test-viewer.mjs",
+    "test:package": "node scripts/package.mjs",
+    "reference": "npm run build && node scripts/reference.mjs",
+    "test:openfoam": "npm run build && node scripts/openfoam.mjs",
+    "bench": "npm run build && node scripts/benchmark.mjs",
+    "format": "prettier --write src examples scripts test viewer package.json tsconfig*.json",
+    "prepack": "npm run build",
+    "format:check": "prettier --check src examples scripts test viewer package.json tsconfig*.json"
+  },
+  "devDependencies": {
+    "@types/node": ">=22",
+    "esbuild": ">=0.24",
+    "playwright": ">=1.50",
+    "prettier": ">=3",
+    "typescript": ">=5.7"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": false,
+    "printWidth": 110
+  }
+}
