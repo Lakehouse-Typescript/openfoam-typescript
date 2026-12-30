@@ -2,7 +2,7 @@
 
 Simulate incompressible flow and heat transport in Node.js or a browser. This independent TypeScript engine solves the Navier-Stokes equations on 2D and 3D finite-volume meshes. The library has zero runtime dependencies.
 
-[Guide](GUIDE.md) · [Features](FEATURES.md) · [Numerical validation](GUIDE.md#validation) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+[Quick start](#run-locally) · [CLI](#command-line) · [Guide](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/GUIDE.md) · [Features](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/FEATURES.md) · [Numerical validation](GUIDE.md#validation) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ![Heated wake with speed contours, streamlines and live solver diagnostics](examples/flow-lab.png)
 
@@ -52,7 +52,7 @@ The [typed channel example](examples/channel.ts) shows spatially varying inlet d
 
 ## Command line
 
-The installed command is `foam-ts`. From the repository root, use the compiled entry point.
+The installed command is `foam-ts`. In a checkout, run `npm run build` first. Use `node dist/cli.js --help` for solver options or `node dist/cli.js --version` to check the build.
 
 ```sh
 node dist/cli.js examples
@@ -63,6 +63,8 @@ node dist/cli.js run examples/heated-channel.json --steps 30 --history build/his
 node dist/cli.js export cavity --steps 20 --out build/cavity
 node dist/cli.js run build/cavity --steps 20 --vtu build/cavity.vtu
 ```
+
+Use `examples` to list built-in cases. Start with `inspect` to check the mesh, then reuse the same resolution for the run and any restart.
 
 ## Verification
 

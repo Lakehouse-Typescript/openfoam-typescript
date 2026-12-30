@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module'
 import { parseArgs } from 'node:util'
 import { readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -11,12 +12,20 @@ import { check, count, positive } from './math.js'
 
 const usage = `foam-ts | finite-volume simulation
 
+Usage:
   foam-ts examples
   foam-ts inspect CASE [--resolution N] [--time TIME]
   foam-ts run CASE [--steps N] [--end SECONDS] [--dt SECONDS] [--resolution N]
                    [--time TIME] [--restart FILE] [--checkpoint FILE] [--vtu FILE]
                    [--history FILE] [--every N] [--probe X,Y,Z]
   foam-ts export CASE --out DIRECTORY [--steps N] [--resolution N]
+
+Options:
+  -h, --help  Show this help
+  --version   Print the package version
+
+Example:
+  foam-ts inspect wake --resolution 24
 
 CASE accepts an example name, a JSON configuration or an ASCII OpenFOAM directory.
 The default run advances 20 steps. --every writes numbered VTU frames alongside --vtu.
@@ -55,6 +64,11 @@ function save(path: string, body: string) {
   writeFileSync(path, body)
 }
 function main() {
+  if (process.argv.length === 3 && process.argv[2] === '--version') {
+    const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
+    console.log(version)
+    return
+  }
   const { positionals, values: v } = parseArgs({
     allowPositionals: true,
     options: {
@@ -147,5 +161,8 @@ try {
   main()
 } catch (e) {
   console.error('foam-ts: ' + (e instanceof Error ? e.message : String(e)))
+  if (e instanceof Error && 'code' in e && e.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+    console.error('Run foam-ts --help for usage.')
+  }
   process.exitCode = 1
 }
