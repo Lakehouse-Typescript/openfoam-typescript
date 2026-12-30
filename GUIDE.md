@@ -41,7 +41,7 @@ A successful step replaces the state after all solves complete. A failed solve t
 | `acceleration`, `heat.source` | Body acceleration and thermal source | m/s², K/s |
 | `dt`, `state.time` | Maximum time step and current time | s |
 
-Cell scalars accept a number, a cell array or a function of `(center, cell)`. A cell vector accepts a three-number tuple, three component arrays or a function returning a tuple. Use `vectorAt(state.U, i)` to get one velocity. `sim.probe([x,y,z])` returns the nearest cell center and its values. It also returns that cell's index for tracking the same location over time.
+Cell scalars accept a number, a cell array or a function of `(center, cell)`. A cell vector accepts a three-number tuple, three component arrays or a function returning a tuple. Use `vectorAt(state.U, i)` to get one velocity. `sim.probe([x,y,z])` returns the nearest cell center and its values. It also returns that cell's index for tracking the same location over time. Repeated probes on larger meshes reuse a spatial index. Equidistant centers resolve to the lowest cell index, including across mesh regions.
 
 ## Mesh and boundary conditions
 

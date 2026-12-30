@@ -51,11 +51,15 @@
     "bench": "npm run build && node scripts/benchmark.mjs",
     "format": "prettier --write src examples scripts test viewer package.json tsconfig*.json",
     "prepack": "npm run build",
-    "format:check": "prettier --check src examples scripts test viewer package.json tsconfig*.json"
+    "format:check": "prettier --check src examples scripts test viewer package.json tsconfig*.json",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "devDependencies": {
     "@types/node": ">=22",
     "esbuild": ">=0.24",
+    "oxlint": ">=1.95.0",
     "playwright": ">=1.50",
     "prettier": ">=3",
     "typescript": ">=5.7"

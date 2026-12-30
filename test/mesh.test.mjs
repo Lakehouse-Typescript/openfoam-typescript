@@ -143,3 +143,34 @@ test('mesh rejects broken topology, invalid geometry, labels and patches', () =>
   assert.throws(() => boxMesh({ nx: 0, ny: 2 }), /integer/)
   assert.throws(() => boxMesh({ nx: 2, ny: 3, keep: () => false }), /fluid cell/)
 })
+
+test('repeated probes match exhaustive search on clipped, graded and uniform grids', () => {
+  const meshes = [
+    boxMesh({ nx: 16, ny: 16, size: [16, 16, 1] }),
+    boxMesh({
+      nx: 10,
+      ny: 7,
+      nz: 4,
+      map: ([x, y, z]) => [x * x + y * 0.13, y + 0.1 * z, z],
+      keep: ([x, y]) => x < 0.25 || y > 0.2,
+    }),
+  ]
+  for (const m of meshes) {
+    const verify = (p) => {
+      const squared = m.centers.map(([x, y, z]) => (p[0] - x) ** 2 + (p[1] - y) ** 2 + (p[2] - z) ** 2)
+      assert.equal(m.nearest(p), squared.indexOf(Math.min(...squared)))
+    }
+    for (const p of m.centers) verify(p)
+    for (let i = 0; i < 500; i++)
+      verify([((i * 199) % 501) / 400, ((i * 109) % 709) / 600, ((i * 67) % 683) / 500 - 0.15])
+    for (const point of [
+      [8, 8, 0.5],
+      [-2, 3, 0],
+      [8, 0.5, 30],
+      [1, 1, 1],
+      [0.5, 0.5, 0.5],
+    ])
+      verify(point)
+    assert.throws(() => m.nearest([0, 0, NaN]), /probe/)
+  }
+})

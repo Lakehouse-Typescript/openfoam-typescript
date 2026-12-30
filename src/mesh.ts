@@ -1,3 +1,4 @@
+import { nearestCenter } from './nearest.js'
 import {
   add,
   sub,
@@ -258,17 +259,7 @@ export class Mesh {
   }
   nearest(point: Vec3) {
     vec(point, 'probe')
-    let best = Infinity,
-      cell = 0
-    for (let i = 0; i < this.nCells; i++) {
-      const d = sub(point, this.centers[i]),
-        r = dot(d, d)
-      if (r < best) {
-        best = r
-        cell = i
-      }
-    }
-    return cell
+    return nearestCenter(this.centers, point)
   }
 }
 
