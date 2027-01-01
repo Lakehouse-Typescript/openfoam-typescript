@@ -1,5 +1,7 @@
 # Feature map
 
+[Project overview](README.md) · [Quick start](README.md#run-locally) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
 | Area | Implementation | Example or check |
 | --- | --- | --- |
 | Mesh | Polyhedral cells, oriented polygon faces, signed volumes, geometric and topological closure, connected regions | [Mesh tests](test/mesh.test.mjs) |

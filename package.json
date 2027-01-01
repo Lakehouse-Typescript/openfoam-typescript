@@ -47,6 +47,7 @@
     "NOTICE"
   ],
   "scripts": {
+    "cli": "node dist/cli.js",
     "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
     "typecheck": "npm run build && tsc -p tsconfig.examples.json",
     "test": "npm run build && node --test test/*.test.mjs",

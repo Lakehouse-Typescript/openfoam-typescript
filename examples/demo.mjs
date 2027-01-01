@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { mkdir, writeFile } from 'node:fs/promises'
 import { Simulation, exampleCase, writeVTU, checkpoint, restart } from 'openfoam-typescript'
 

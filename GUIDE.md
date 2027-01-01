@@ -1,5 +1,9 @@
 # Simulation guide
 
+[Project overview](README.md) · [Quick start](README.md#run-locally) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Start from a case](#start-from-a-case) · [Fields and units](#fields-and-units) · [Mesh and boundary conditions](#mesh-and-boundary-conditions) · [Numerical method](#numerical-method) · [Turbulence choices](#turbulence-choices) · [Conservation and output](#conservation-and-output) · [OpenFOAM interoperability](#openfoam-interoperability) · [Validation](#validation)
+
 ## Start from a case
 
 ```ts

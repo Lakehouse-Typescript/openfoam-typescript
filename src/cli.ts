@@ -22,7 +22,7 @@ Usage:
 
 Options:
   -h, --help  Show this help
-  --version   Print the package version
+  --version   Print the installed version
 
 Example:
   foam-ts inspect wake --resolution 24
