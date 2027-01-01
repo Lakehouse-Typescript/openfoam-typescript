@@ -2,6 +2,14 @@
   "name": "openfoam-typescript",
   "version": "0.1.0",
   "description": "Finite-volume incompressible flow, turbulence and heat transport on polyhedral meshes in TypeScript.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/openfoam-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/openfoam-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/openfoam-typescript/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "engines": {

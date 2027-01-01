@@ -30,6 +30,7 @@ export {
   type Boundary,
   type Boundaries,
   type Profile,
+  type VectorBoundary,
 } from './boundary.js'
 export { FvMatrix, type LinearOptions, type LinearReport } from './matrix.js'
 export {
@@ -66,6 +67,7 @@ export {
   type FoamField,
   type FoamPatchField,
   type FoamFiles,
+  type FoamValue,
 } from './foam-format.js'
 export { readFoamCase, writeFoamCase, writeFoamFields } from './foam-case.js'
 export { writeVTU, checkpoint, restart } from './output.js'

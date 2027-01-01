@@ -2,7 +2,7 @@
 
 Simulate incompressible flow and heat transport in Node.js or a browser. This independent TypeScript engine solves the Navier-Stokes equations on 2D and 3D finite-volume meshes. The library has zero runtime dependencies.
 
-[Quick start](#run-locally) · [CLI](#command-line) · [Guide](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/GUIDE.md) · [Features](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/FEATURES.md) · [Numerical validation](GUIDE.md#validation) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
+[Quick start](#run-locally) · [Install from source](#install-from-source) · [CLI](#command-line) · [Guide](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/GUIDE.md) · [Features](https://github.com/Lakehouse-Typescript/openfoam-typescript/blob/main/FEATURES.md) · [Numerical validation](GUIDE.md#validation) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notice](NOTICE)
 
 ![Heated wake with speed contours, streamlines and live solver diagnostics](examples/flow-lab.png)
 
@@ -65,6 +65,18 @@ node dist/cli.js run build/cavity --steps 20 --vtu build/cavity.vtu
 ```
 
 Use `examples` to list built-in cases. Start with `inspect` to check the mesh, then reuse the same resolution for the run and any restart.
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `foam-ts` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/foam-ts" --version
+```
 
 ## Verification
 
