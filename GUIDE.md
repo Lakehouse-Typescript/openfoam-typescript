@@ -146,7 +146,7 @@ Run these checks locally after `npm ci`.
 
 | Command | Coverage |
 | --- | --- |
-| `npm test` | Mesh, operators, conservation, boundary conditions, solver failures, coupled simulations, restart and CLI |
+| `npm test` | Mesh, operators, conservation, boundary conditions, solver error handling, coupled simulations, restart and CLI |
 | `npm run reference` | Analytical and published benchmarks with refinement |
 | `npm run test:openfoam` | Native blockMesh, checkMesh, icoFoam and laplacianFoam on the path |
 | `npm run typecheck` | Library and strict example consumer |
