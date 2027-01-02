@@ -1,4 +1,4 @@
-# OpenFOAM TypeScript
+# OpenFOAM TypeScript - Finite-volume CFD for fluid flow and heat transfer
 
 Simulate incompressible flow and heat transport in Node.js or a browser. This independent TypeScript engine solves the Navier-Stokes equations on 2D and 3D finite-volume meshes. The library has zero runtime dependencies.
 
